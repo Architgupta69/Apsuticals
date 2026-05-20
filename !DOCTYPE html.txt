@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A-Psuticals</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+
+    <div>
+        <h1>A-Psuticals</h1>
+        <h4>A Generic Medicine Platform</h4>
+    </div>
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Search medicines..."
+        onkeyup="searchMedicine()"
+    >
+
+    <button onclick="showCart()">
+        🛒 Cart (<span id="cartCount">0</span>)
+    </button>
+
+</header>
+
+<div class="category">
+
+    <button onclick="switchCategory('Ayurvedic')">
+        Ayurvedic
+    </button>
+
+    <button onclick="switchCategory('Allopathic')">
+        Allopathic
+    </button>
+
+</div>
+
+<div class="ads">
+
+    <h2>🔥 Featured Products</h2>
+
+    <div class="ad-container" id="ads"></div>
+
+</div>
+
+<div id="products"></div>
+
+<div id="cartSection" class="hidden">
+
+    <h2>Your Cart</h2>
+
+    <div id="cartItems"></div>
+
+    <h3>Total: <span id="totalPrice">₹0</span></h3>
+
+    <button onclick="checkout()">
+        Checkout
+    </button>
+
+</div>
+
+<div id="paymentSection" class="hidden">
+
+    <h2>Payment</h2>
+
+    <p>This is a demo payment system.</p>
+
+    <button onclick="completeOrder()">
+        Pay Now
+    </button>
+
+</div>
+
+
+<div id="orderDone" class="hidden">
+
+    <h2>✅ Order Placed Successfully!</h2>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

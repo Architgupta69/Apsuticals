@@ -1,0 +1,277 @@
+
+const MedVault = {
+
+    Ayurvedic: {
+
+        Immunity: [
+
+            {
+                name: "Dabur Chyawanprash",
+                price: 350,
+                img: "https://source.unsplash.com/200x200/?chyawanprash"
+            },
+
+            {
+                name: "Patanjali Giloy",
+                price: 90,
+                img: "https://source.unsplash.com/200x200/?ayurvedic"
+            },
+
+            {
+                name: "Himalaya Amalaki",
+                price: 165,
+                img: "https://source.unsplash.com/200x200/?herbal"
+            }
+        ],
+
+        Digestion: [
+
+            {
+                name: "Pudin Hara",
+                price: 30,
+                img: "https://source.unsplash.com/200x200/?digestion"
+            },
+
+            {
+                name: "Gas-O-Fast",
+                price: 10,
+                img: "https://source.unsplash.com/200x200/?medicine"
+            }
+        ]
+    },
+
+    Allopathic: {
+
+        Fever: [
+
+            {
+                name: "Dolo 650",
+                price: 30,
+                img: "https://source.unsplash.com/200x200/?tablet"
+            },
+
+            {
+                name: "Crocin Advance",
+                price: 28,
+                img: "https://source.unsplash.com/200x200/?paracetamol"
+            }
+        ],
+
+        Pain: [
+
+            {
+                name: "Combiflam",
+                price: 45,
+                img: "https://source.unsplash.com/200x200/?painkiller"
+            },
+
+            {
+                name: "Flexon",
+                price: 35,
+                img: "https://source.unsplash.com/200x200/?capsule"
+            }
+        ]
+    }
+};
+
+/* ADS */
+let ads = [
+
+    {
+        name: "Protein X",
+        price: 500,
+        img: "https://source.unsplash.com/100x100/?protein"
+    },
+
+    {
+        name: "Hajmola",
+        price: 30,
+        img: "https://source.unsplash.com/100x100/?ayurvedic"
+    },
+
+    {
+        name: "Chyawanprash",
+        price: 250,
+        img: "https://source.unsplash.com/100x100/?herbal"
+    },
+
+    {
+        name: "Navratna Oil",
+        price: 120,
+        img: "https://source.unsplash.com/100x100/?hair-oil"
+    },
+
+    {
+        name: "Nycil Powder",
+        price: 150,
+        img: "https://source.unsplash.com/100x100/?powder"
+    }
+];
+
+/* STATE */
+let cart = [];
+
+let activeCategory = "Allopathic";
+
+/* RENDER PRODUCTS */
+function renderProducts(search = "") {
+
+    const container =
+        document.getElementById("products");
+
+    container.innerHTML = "";
+
+    const data = MedVault[activeCategory];
+
+    for (let disease in data) {
+
+        data[disease].forEach(med => {
+
+            if (
+                med.name.toLowerCase().includes(search.toLowerCase())
+                ||
+                disease.toLowerCase().includes(search.toLowerCase())
+            ) {
+
+                container.innerHTML += `
+
+                <div class="card">
+
+                    <img src="${med.img}" alt="${med.name}">
+
+                    <h3>${med.name}</h3>
+
+                    <p>${disease}</p>
+
+                    <p>₹${med.price}</p>
+
+                    <button onclick="addToCart('${med.name}', ${med.price})">
+                        Add To Cart
+                    </button>
+
+                </div>
+                `;
+            }
+        });
+    }
+}
+
+/* SWITCH CATEGORY */
+function switchCategory(cat) {
+
+    activeCategory = cat;
+
+    renderProducts();
+}
+
+/* SEARCH */
+function searchMedicine() {
+
+    let value =
+        document.getElementById("search").value;
+
+    renderProducts(value);
+}
+
+/* ADD TO CART */
+function addToCart(name, price) {
+
+    cart.push({ name, price });
+
+    document.getElementById("cartCount").innerText =
+        cart.length;
+
+    updateCartUI();
+}
+
+/* UPDATE CART */
+function updateCartUI() {
+
+    let items =
+        document.getElementById("cartItems");
+
+    let totalBox =
+        document.getElementById("totalPrice");
+
+    items.innerHTML = "";
+
+    let total = 0;
+
+    cart.forEach(item => {
+
+        total += item.price;
+
+        items.innerHTML += `
+        <p>${item.name} - ₹${item.price}</p>
+        `;
+    });
+
+    totalBox.innerText = "₹" + total;
+}
+
+/* SHOW CART */
+function showCart() {
+
+    document
+        .getElementById("cartSection")
+        .classList
+        .remove("hidden");
+}
+
+/* CHECKOUT */
+function checkout() {
+
+    document
+        .getElementById("paymentSection")
+        .classList
+        .remove("hidden");
+}
+
+/* COMPLETE ORDER */
+function completeOrder() {
+
+    cart = [];
+
+    document.getElementById("cartCount").innerText = 0;
+
+    document.getElementById("cartItems").innerHTML = "";
+
+    document.getElementById("totalPrice").innerText = "₹0";
+
+    document
+        .getElementById("orderDone")
+        .classList
+        .remove("hidden");
+}
+
+/* LOAD ADS */
+function loadAds() {
+
+    let adDiv =
+        document.getElementById("ads");
+
+    adDiv.innerHTML = "";
+
+    ads.forEach(a => {
+
+        adDiv.innerHTML += `
+
+        <div class="ad"
+             onclick="addToCart('${a.name}', ${a.price})">
+
+            <img src="${a.img}">
+
+            <p>${a.name}</p>
+
+        </div>
+        `;
+    });
+}
+
+/* INIT */
+window.onload = () => {
+
+    renderProducts();
+
+    loadAds();
+};
